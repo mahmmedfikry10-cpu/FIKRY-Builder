@@ -1,4 +1,4 @@
-name: Build FIKRY Builder APK
+name: Build FIKRY Builder AAB
 
 on:
   workflow_dispatch:
@@ -52,16 +52,16 @@ jobs:
           done
           exit 1
 
-      - name: Build APK
+      - name: Build AAB
         shell: bash
         working-directory: project
         run: |
           set -euo pipefail
-          ./gradlew assembleDebug --no-daemon --stacktrace --console=plain
+          ./gradlew bundleDebug --no-daemon --stacktrace --console=plain
 
-      - name: Upload APK
+      - name: Upload AAB
         uses: actions/upload-artifact@v4
         with:
-          name: FIKRY-Builder-APK
-          path: project/app/build/outputs/apk/debug/*.apk
+          name: FIKRY-Builder-AAB
+          path: project/app/build/outputs/bundle/debug/*.aab
           if-no-files-found: error
